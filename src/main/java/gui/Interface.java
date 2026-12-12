@@ -3,23 +3,21 @@ package gui;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
+import logic.GameLogic;
 
-public class TicTacToe extends JFrame{
-    private final JLabel igrac1 = new JLabel("igrač 1");
-    private final JLabel igrac2 = new JLabel("igrač 2");
-    private int igrac1Bodovi;
-    private int igrac2Bodovi;
-    private JLabel rezultat = new JLabel("  " +igrac1Bodovi + " - " + igrac2Bodovi+ "  ");
+public class Interface extends JFrame{
+    private final JLabel igrac1Labela = new JLabel("igrač 1");
+    private final JLabel igrac2Labela = new JLabel("igrač 2");
+    private JLabel rezultat = new JLabel("  " + 0 + " - " + 0 + "  ");
     private JPanel panel;
+    private GameLogic gameLogic;
 
-    public TicTacToe() {
-        igrac1Bodovi = 0;
-        igrac2Bodovi = 0;
-        
+    public Interface(GameLogic gameLogic) {
         setSize(450, 450);
         setTitle("Iks-Oks");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         dodajSadrzaj();
+        this.gameLogic = gameLogic;
     }
     
     private void dodajSadrzaj(){
@@ -51,9 +49,9 @@ public class TicTacToe extends JFrame{
     private void dodajRezultat(JPanel panelRezultata){
         panelRezultata.setLayout(new FlowLayout());
         
-        panelRezultata.add(igrac1);
+        panelRezultata.add(igrac1Labela);
         panelRezultata.add(rezultat);
-        panelRezultata.add(igrac2);
+        panelRezultata.add(igrac2Labela);
     }
     
     private void dodajDugmice(JPanel panelDugmica) {
@@ -62,8 +60,27 @@ public class TicTacToe extends JFrame{
         for (int i = 0; i < 9; i++) {
             JButton dugme = new JButton("");
             
+            int x = i / 3;
+            int y = i % 3;
+            
             dugme.setBackground(Color.LIGHT_GRAY);
             dugme.setForeground(Color.WHITE);
+            
+            ActionListener listener = new ActionListener(){
+                @Override
+                public void actionPerformed(ActionEvent ev){
+                    String rezultat = gameLogic.odigrajPotez(x, y);
+
+                    if (rezultat == null) {
+                        return;
+                    }
+
+                    dugme.setText(rezultat);
+                    System.out.println(x + "," +  y);
+                }
+            };
+            
+            dugme.addActionListener(listener);
             
             panelDugmica.add(dugme);
         }
@@ -84,8 +101,8 @@ public class TicTacToe extends JFrame{
     private void skalirajRezultat(){
         int velicinaFonta = (int)(getWidth() * 0.034);
 
-        igrac1.setFont(new Font("Arial", Font.BOLD, velicinaFonta));
-        igrac2.setFont(new Font("Arial", Font.BOLD, velicinaFonta));
+        igrac1Labela.setFont(new Font("Arial", Font.BOLD, velicinaFonta));
+        igrac2Labela.setFont(new Font("Arial", Font.BOLD, velicinaFonta));
         rezultat.setFont(new Font("Arial", Font.BOLD, velicinaFonta));
     }
 }
