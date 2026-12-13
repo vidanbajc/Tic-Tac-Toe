@@ -51,9 +51,14 @@ public class Game  implements GameLogic{
         setTabla(potez);
         
         if (proveriPobedu()) {
+            igracNaPotezu.uvecajBodove();
+            igracNaPotezu = igrac1;
+            ocistiZauzete();
             return Protocol.WIN;
         }
         if (proveriNereseno()) {
+            igracNaPotezu = igrac1;
+            ocistiZauzete();
             return Protocol.DRAW;
         }
         
@@ -105,5 +110,13 @@ public class Game  implements GameLogic{
             }
         }
         return true;
+    }
+    
+    public void ocistiZauzete(){
+        for (int i = 0; i < 3; i++) {
+            for(int j = 0; j < 3; j++){
+                tabla[i][j] = 0;
+            }
+        }
     }
 }

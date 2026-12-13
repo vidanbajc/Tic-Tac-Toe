@@ -13,6 +13,8 @@ public class Client {
     private final PrintWriter out;
     private char poslednjiSimbol;
     private String poslednjiIme;
+    private int bodoviIgrac1;
+    private int bodoviIgrac2;
     
     public Client(String host, int port) throws IOException{
         socket = new Socket(host, port);
@@ -24,8 +26,10 @@ public class Client {
         try {
             out.println(x + "," + y);
             String[] odgovor = in.readLine().split(" ");
-            poslednjiSimbol = odgovor[2].charAt(0);
             poslednjiIme = odgovor[1];
+            poslednjiSimbol = odgovor[2].charAt(0);
+            bodoviIgrac1 = Integer.parseInt(odgovor[3]);
+            bodoviIgrac2 = Integer.parseInt(odgovor[4]);
             return Protocol.valueOf(odgovor[0]);
         } catch (IOException e) {
             e.printStackTrace();
@@ -41,7 +45,21 @@ public class Client {
         return poslednjiSimbol;
     }
 
+    public int getBodoviIgrac1() {
+        return bodoviIgrac1;
+    }
+
+    public int getBodoviIgrac2() {
+        return bodoviIgrac2;
+    }
+
     public void zatvori() {
-        try { socket.close(); } catch (IOException ignored) {}
+        try {
+            if (in != null) in.close();
+            if (out != null) out.close();
+            if (socket != null && !socket.isClosed()) socket.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

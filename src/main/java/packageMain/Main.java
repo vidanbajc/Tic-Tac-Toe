@@ -9,14 +9,17 @@ import server.Server;
 public class Main {
 
     public static void main(String[] args) {
-        Thread serverNit = new Thread(new Server());
+        Server server = new Server();
+        Thread serverNit = new Thread(server);
         serverNit.setDaemon(true);
         serverNit.start();
 
-        try {
-            Thread.sleep(300);
-        } catch (InterruptedException ex) {
-            System.getLogger(Main.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        synchronized (server) {
+            try {
+                server.wait();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
         }
 
         try {

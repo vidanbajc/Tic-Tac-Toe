@@ -9,7 +9,8 @@ import javax.swing.*;
 public class Interface extends JFrame{
     private final JLabel igrac1Labela = new JLabel("igrač 1");
     private final JLabel igrac2Labela = new JLabel("igrač 2");
-    private JLabel rezultat = new JLabel("  " + 0 + " - " + 0 + "  ");
+    private JButton[][] dugmici = new JButton[3][3];
+    private JLabel bodovi = new JLabel("  " + 0 + " - " + 0 + "  ");
     private JPanel panel;
     private Client client;
 
@@ -17,6 +18,12 @@ public class Interface extends JFrame{
         setSize(450, 450);
         setTitle("Iks-Oks");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                client.zatvori();
+            }
+        });
         dodajSadrzaj();
         this.client = client;
     }
@@ -51,7 +58,7 @@ public class Interface extends JFrame{
         panelRezultata.setLayout(new FlowLayout());
         
         panelRezultata.add(igrac1Labela);
-        panelRezultata.add(rezultat);
+        panelRezultata.add(bodovi);
         panelRezultata.add(igrac2Labela);
     }
     
@@ -63,6 +70,8 @@ public class Interface extends JFrame{
             
             int x = i / 3;
             int y = i % 3;
+            
+            dugmici[x][y] = dugme;
             
             dugme.setFont(new Font("Arial", Font.BOLD, 20));
             dugme.setBackground(Color.LIGHT_GRAY);
@@ -83,10 +92,13 @@ public class Interface extends JFrame{
                     
                     if (rezultat == Protocol.WIN) {
                         JOptionPane.showMessageDialog(rootPane, "Pobedio je " + client.getPoslednjiIme() + "(" + client.getPoslednjiSimbol() + ")");
-                        
+                        bodovi.setText("  " + client.getBodoviIgrac1() + " - " + client.getBodoviIgrac2() + "  ");
+                        restartujTablu();
+                        return;
                     } 
-                    else if (rezultat == Protocol.DRAW) {
+                    if (rezultat == Protocol.DRAW) {
                         JOptionPane.showMessageDialog(rootPane, "Nerešeno!");
+                        restartujTablu();
                     }
                 }
             };
@@ -114,6 +126,15 @@ public class Interface extends JFrame{
 
         igrac1Labela.setFont(new Font("Arial", Font.BOLD, velicinaFonta));
         igrac2Labela.setFont(new Font("Arial", Font.BOLD, velicinaFonta));
-        rezultat.setFont(new Font("Arial", Font.BOLD, velicinaFonta));
+        bodovi.setFont(new Font("Arial", Font.BOLD, velicinaFonta));
+    }
+    
+    private void restartujTablu() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                dugmici[i][j].setText("");
+                dugmici[i][j].setEnabled(true);
+            }
+        }
     }
 }

@@ -36,20 +36,29 @@ public class ClientHandler implements Runnable {
                 String ime;
                 Protocol rezultat;
                 char simbol;
+                int bodoviIgrac1, bodoviIgrac2;
                 
                 synchronized (game) {
                     ime = game.getIgracNaPotezu().getIme();
                     simbol = game.getIgracNaPotezu().getSimbol();
                     rezultat = game.odigrajPotez(x, y);
+                    bodoviIgrac1 = game.getIgrac1().getBodovi();
+                    bodoviIgrac2 = game.getIgrac2().getBodovi();
                 }
                 
-                out.println(rezultat + " " + ime + " " + simbol);
+                out.println(rezultat + " " + ime + " " + simbol + " " + bodoviIgrac1 + " " + bodoviIgrac2);
             }
             
         } catch (IOException ex) {
             System.getLogger(ClientHandler.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        } finally {
+            try {
+                if (in != null) in.close();
+                if (out != null) out.close();
+                if (socket != null && !socket.isClosed()) socket.close();
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
         }
     }
-    
-    
 }
