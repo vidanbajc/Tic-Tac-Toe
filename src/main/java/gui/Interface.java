@@ -1,23 +1,24 @@
 package gui;
 
+import client.Client;
+import enums.Protocol;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
-import logic.GameLogic;
 
 public class Interface extends JFrame{
     private final JLabel igrac1Labela = new JLabel("igrač 1");
     private final JLabel igrac2Labela = new JLabel("igrač 2");
     private JLabel rezultat = new JLabel("  " + 0 + " - " + 0 + "  ");
     private JPanel panel;
-    private GameLogic gameLogic;
+    private Client client;
 
-    public Interface(GameLogic gameLogic) {
+    public Interface(Client client) {
         setSize(450, 450);
         setTitle("Iks-Oks");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         dodajSadrzaj();
-        this.gameLogic = gameLogic;
+        this.client = client;
     }
     
     private void dodajSadrzaj(){
@@ -63,20 +64,30 @@ public class Interface extends JFrame{
             int x = i / 3;
             int y = i % 3;
             
+            dugme.setFont(new Font("Arial", Font.BOLD, 20));
             dugme.setBackground(Color.LIGHT_GRAY);
             dugme.setForeground(Color.WHITE);
             
             ActionListener listener = new ActionListener(){
                 @Override
                 public void actionPerformed(ActionEvent ev){
-                    String rezultat = gameLogic.odigrajPotez(x, y);
+                    Protocol rezultat = client.odigrajPotez(x, y);
 
-                    if (rezultat == null) {
+                    if (rezultat == Protocol.INVALID) {
+                        JOptionPane.showMessageDialog(rootPane, "Izaberete slobodno polje!", "Upozorenje", JOptionPane.WARNING_MESSAGE);
                         return;
                     }
 
-                    dugme.setText(rezultat);
+                    dugme.setText(String.valueOf(client.getPoslednjiSimbol()));
                     System.out.println(x + "," +  y);
+                    
+                    if (rezultat == Protocol.WIN) {
+                        JOptionPane.showMessageDialog(rootPane, "Pobedio je " + client.getPoslednjiIme() + "(" + client.getPoslednjiSimbol() + ")");
+                        
+                    } 
+                    else if (rezultat == Protocol.DRAW) {
+                        JOptionPane.showMessageDialog(rootPane, "Nerešeno!");
+                    }
                 }
             };
             
