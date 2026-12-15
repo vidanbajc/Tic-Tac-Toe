@@ -11,10 +11,7 @@ public class Client {
     private final Socket socket;
     private final BufferedReader in;
     private final PrintWriter out;
-    private char poslednjiSimbol;
-    private String poslednjiIme;
-    private int bodoviIgrac1;
-    private int bodoviIgrac2;
+    private GameState gameState = new GameState();
     
     public Client(String host, int port) throws IOException{
         socket = new Socket(host, port);
@@ -26,10 +23,10 @@ public class Client {
         try {
             out.println(x + "," + y);
             String[] odgovor = in.readLine().split(" ");
-            poslednjiIme = odgovor[1];
-            poslednjiSimbol = odgovor[2].charAt(0);
-            bodoviIgrac1 = Integer.parseInt(odgovor[3]);
-            bodoviIgrac2 = Integer.parseInt(odgovor[4]);
+            gameState.setPoslednjiIme(odgovor[1]);
+            gameState.setPoslednjiSimbol(odgovor[2].charAt(0));
+            gameState.setBodoviIgrac1(Integer.parseInt(odgovor[3]));
+            gameState.setBodoviIgrac2(Integer.parseInt(odgovor[4]));
             return Protocol.valueOf(odgovor[0]);
         } catch (IOException e) {
             e.printStackTrace();
@@ -37,22 +34,10 @@ public class Client {
         return null;
     }
 
-    public String getPoslednjiIme() {
-        return poslednjiIme;
+    public GameState getGameState() {
+        return gameState;
     }
     
-    public char getPoslednjiSimbol() {
-        return poslednjiSimbol;
-    }
-
-    public int getBodoviIgrac1() {
-        return bodoviIgrac1;
-    }
-
-    public int getBodoviIgrac2() {
-        return bodoviIgrac2;
-    }
-
     public void zatvori() {
         try {
             if (in != null) in.close();

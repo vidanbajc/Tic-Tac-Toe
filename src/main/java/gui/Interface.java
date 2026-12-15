@@ -86,13 +86,19 @@ public class Interface extends JFrame{
                         JOptionPane.showMessageDialog(rootPane, "Izaberete slobodno polje!", "Upozorenje", JOptionPane.WARNING_MESSAGE);
                         return;
                     }
+                    
+                    String poslednjiSimbol = String.valueOf(client.getGameState().getPoslednjiSimbol());
 
-                    dugme.setText(String.valueOf(client.getPoslednjiSimbol()));
+                    dugme.setText(poslednjiSimbol);
                     System.out.println(x + "," +  y);
                     
                     if (rezultat == Protocol.WIN) {
-                        JOptionPane.showMessageDialog(rootPane, "Pobedio je " + client.getPoslednjiIme() + "(" + client.getPoslednjiSimbol() + ")");
-                        bodovi.setText("  " + client.getBodoviIgrac1() + " - " + client.getBodoviIgrac2() + "  ");
+                        String poslednjiIme = client.getGameState().getPoslednjiIme();
+                        int bodoviIgrac1 = client.getGameState().getBodoviIgrac1();
+                        int bodoviIgrac2 = client.getGameState().getBodoviIgrac2();
+                        
+                        JOptionPane.showMessageDialog(rootPane, "Pobedio je " + poslednjiIme + "(" + poslednjiSimbol + ")");
+                        bodovi.setText("  " + bodoviIgrac1 + " - " + bodoviIgrac2 + "  ");
                         restartujTablu();
                         return;
                     } 

@@ -3,7 +3,6 @@ package packageMain;
 import client.Client;
 import gui.Interface;
 import java.io.IOException;
-import javax.swing.SwingUtilities;
 import server.Server;
 
 public class Main {
@@ -11,7 +10,7 @@ public class Main {
     public static void main(String[] args) {
         Server server = new Server();
         Thread serverNit = new Thread(server);
-        serverNit.setDaemon(true);
+        serverNit.setDaemon(true); // netstat -ano | findstr :8888
         serverNit.start();
 
         synchronized (server) {
